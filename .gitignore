@@ -1,0 +1,22 @@
+# Icarus Verilog / VCS output
+*.vvp
+*.out
+simv
+simv.daidir/
+csrc/
+a.out
+
+# Waveform dumps
+*.vcd
+*.fst
+*.lxt
+*.lxt2
+*.gtkw
+
+# Simulation logs
+ucli.key
+vcs.log
+*.log
+
+# macOS
+.DS_Store
