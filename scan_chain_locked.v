@@ -4,8 +4,8 @@
 //
 // key0 sits on the wire feeding flop 3 and key1 on the wire feeding flop 5, so
 // a bit travelling the full chain is inverted once for each key bit that is 1.
-// The flops, the timing and the pin list are otherwise untouched: the lock is
-// two gates on two wires, which is what makes it cheap enough to be worth doing.
+// The flops and the timing are untouched. The whole lock is two key pins and
+// two gates, which is the reason a defence like this is affordable at all.
 module scan_chain_locked (
     input  wire clk,
     input  wire rst_n,
@@ -21,7 +21,7 @@ module scan_chain_locked (
     // Zero everywhere except the two tapped positions.
     wire [6:0] key_mask = {1'b0, key1, 1'b0, key0, 3'b000};
 
-    // The only line that differs from scan_chain.
+    // The lock. Without the mask this is exactly scan_chain.
     wire [6:0] chain_in = {q[5:0], scan_in} ^ key_mask;
 
     genvar i;
